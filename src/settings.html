@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0;padding:16px;font:14px Segoe UI,sans-serif;color:#e6f6f4;background:#10242b;-webkit-user-select:none}
+h1{font-size:17px;margin:0 0 10px;color:#ffb066}label{display:flex;justify-content:space-between;align-items:center;margin:9px 0}
+input[type=range]{width:150px}select{background:#1b3a44;color:#fff;border:0;padding:4px}button{width:100%;margin-top:12px;padding:8px;border:0;border-radius:6px;background:#c8431a;color:#fff;font-size:14px}
+small{color:#8fb;display:block;margin-top:8px}</style>
+<h1>🐟 Koi Wallpaper</h1>
+<label>Fish <span><input id=fish type=range min=8 max=12><b id=fishv></b></span></label>
+<label>Audio reaction <input id=audio type=checkbox></label>
+<label>Sensitivity <input id=sens type=range min=0.3 max=3 step=0.1></label>
+<label>Test beat <input id=testBeat type=checkbox></label>
+<label>Flee distance <input id=flee type=range min=80 max=500 step=10></label>
+<label>Theme <select id=theme><option value=daylight>Daylight</option><option value=golden>Golden Hour</option><option value=night>Night</option></select></label>
+<label>FPS <select id=fps><option value=30>30</option><option value=60>60</option></select></label>
+<label>Wallpaper mode <input id=wallpaper type=checkbox></label>
+<label>Start with Windows <input id=autostart type=checkbox></label>
+<small id=st></small><button id=q>Quit</button>
+<script>
+const ids=['fish','audio','sens','testBeat','flee','theme','fps','wallpaper','autostart'],$=i=>document.getElementById(i);
+api.get().then(c=>{for(const i of ids){const e=$(i);e.type==='checkbox'?e.checked=c[i]:e.value=c[i];}$('fishv').textContent=c.fish});
+for(const i of ids)$(i).addEventListener('input',()=>{const e=$(i);let v=e.type==='checkbox'?e.checked:e.value;if(['fish','fps'].includes(i))v=+v;if(['sens','flee'].includes(i))v=+v;if(i==='fish')$('fishv').textContent=v;api.set({[i]:v})});
+const show=s=>$('st').textContent='Audio: '+s.audio+' | Wallpaper attach: '+(s.attached?'behind icons':'no (normal window)');
+api.status().then(show);api.onStatus(show);$('q').onclick=()=>api.quit();
+</script>
